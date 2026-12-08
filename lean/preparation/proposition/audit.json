@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty subset is in the domain. Groups may be uncountable.",
+      "clause": "candidate",
+      "conclusion": "The existential pair would have to satisfy both universal conditions on its runs.",
+      "definitions": "The carrier is an arbitrary Type u with Group G. Set G is an arbitrary subset.",
+      "dependencies": "The domain uses the Group, Infinite and Set types.",
+      "hypotheses": "Infinite G is explicit. No countability, commutativity, or nonemptiness constraint is imposed on A.",
+      "nonvacuity": "The group has an identity and is infinite. The fixed group structure is used throughout the two run conditions.",
+      "quantifiers": "There exists a group carrier and group structure, followed by a subset of that carrier.",
+      "scope_and_credit": "Hooshmand poses the question in arXiv:2604.08724v1, p. 13, Problem 2.14(a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When A is nonempty, the identity in D forces distinct choices. For empty A the avoidance condition is automatic.",
+      "clause": "greedy-choice",
+      "conclusion": "A later choice lies outside every earlier translate. This equals avoidance of their union.",
+      "definitions": "The left difference set is D = A⁻¹A, and the forbidden sets are its right translates Dg_i.",
+      "dependencies": "Section 2.2, pp. 11–12, gives both the union and complement-intersection versions.",
+      "hypotheses": "The relevant order is that of Fin (N + 1) or ℕ, with multiplication in the group's given order.",
+      "nonvacuity": "An arbitrary g₀ is available. A missed point extends a legal prefix by one step.",
+      "quantifiers": "Every pair of earlier and later indices satisfies the avoidance condition. The first index faces no restriction.",
+      "scope_and_credit": "The definition applies as written to noncommutative groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 0 is included and has no proper-prefix constraint. If A = G any first choice covers.",
+      "clause": "all-infinite",
+      "conclusion": "Excluding all finite stopping histories captures that every run is infinite.",
+      "definitions": "FiniteRun pairs greediness and coverage with a missed point at every proper prefix.",
+      "dependencies": "Section 2.2 defines N as the least covering index. The same union condition appears in Theorem 2.12(b).",
+      "hypotheses": "A finite stopping run has a covering final prefix and earlier legal choices.",
+      "nonvacuity": "Each genuine proper prefix of a legal covering history misses its next choice, so an actual finite stop would be detected.",
+      "quantifiers": "For every natural N and every history on Fin (N + 1), the target excludes a finite stopping run.",
+      "scope_and_credit": "This is the universal infinitude condition of 2.14(a), for one fixed pair G,A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For empty A the raw avoidance rule allows repeats. An injective run still exists and fails maximality under either convention.",
+      "clause": "infinite-run",
+      "conclusion": "InfiniteRun describes infinite legal runs eligible for the maximality condition.",
+      "definitions": "InfiniteRun combines injectivity, greedy avoidance, and noncoverage at every finite prefix.",
+      "dependencies": "Section 2.2 sets a nonstopping run's index to ℵ₀ and describes length by the cardinality of the image.",
+      "hypotheses": "For nonempty A, legal choices are distinct because 1 ∈ A⁻¹A.",
+      "nonvacuity": "Absent a finite stop, append an uncovered point at each step. For empty A choose an embedding of ℕ into G.",
+      "quantifiers": "A run is indexed by ℕ. Every finite prefix must have a missed point.",
+      "scope_and_credit": "The empty-set convention leaves the existential question identical because empty A always admits a nonmaximal injective run.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A run can cover only in the full union when it has no finite stopping prefix.",
+      "clause": "all-maximal",
+      "conclusion": "The second conjunct demands full coverage for every such run.",
+      "definitions": "Maximality is coverage by all the right translates over the full sequence.",
+      "dependencies": "Inversion symmetry of A⁻¹A gives g₀ ∈ Dgⱼ ⇒ gⱼ ∈ Dg₀, contradicting greedy avoidance for j > 0.",
+      "hypotheses": "The antecedent requires a fully legal infinite run with a gap at each finite stage.",
+      "nonvacuity": "For nonempty A and no finite stop, the tail of the constructed run is legal and misses the original head.",
+      "quantifiers": "Every legal infinite run of that same pair must cover. Covers means ∀ x : G, ∃ i, x ∈ Dg_i.",
+      "scope_and_credit": "Theorem 2.12(f) requires some maximal run. Problem 2.14(a) asks for every run to be maximal. The pinned trureturing result refutes the latter.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2b36ac717135492451eca08b996a283a02b08de49144f420a047bb9b6266ba9",
+  "repository": "lean4human/L4H-20261208-003234-C959-Hooshmand214aInfiniteMaximalRSFARuns",
+  "reviewer_operation": "site-review-53_cnJ_64lRh7trA9icN-ZqE1qTbZASBbg_gMUYtoyE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The existential group and subset, greedy right translates with a free first term, both modes of termination and universal maximality exhaust §2.2 and the two requirements of 2.14(a). The Lean target and both display languages retain this scope. Any empty-set ambiguity in the cardinality convention leaves a nonmaximal injective witness. The original version poses the question, and the cited subsequent formal result refutes it.",
+  "source_digest": "b201b02083ed9a8e10bb69f08caa2d2355f54f97621db705e7c90a745651427a",
+  "target_id": "proposition"
+}

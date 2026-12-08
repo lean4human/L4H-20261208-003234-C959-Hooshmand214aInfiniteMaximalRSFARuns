@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an infinite group $G$ and a subset $A\\subseteq G$",
+      "id": "candidate",
+      "lean_fragment": "Infinite G ∧ ∃ A : Set G,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Otherwise choose $g_{n+1}$ outside this union.",
+      "id": "greedy-choice",
+      "lean_fragment": "∀ ⦃i j : ι⦄, i < j → f j ∉ (A⁻¹ * A) * {f i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite run ending at the first covering index $N\\ge 0$ has $N+1$ choices.",
+      "id": "all-infinite",
+      "lean_fragment": "∀ (N : ℕ) (f : Fin (N + 1) → G), ¬ Hooshmand214a.FiniteRun A N f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An infinite run has infinitely many distinct choices and every finite prefix leaves a point uncovered.",
+      "id": "infinite-run",
+      "lean_fragment": "Function.Injective f ∧ Hooshmand214a.Greedy A f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is maximal if $\\bigcup_{n\\ge 0}Dg_n=G$.",
+      "id": "all-maximal",
+      "lean_fragment": "∀ f : ℕ → G, Hooshmand214a.InfiniteRun A f → Hooshmand214a.Covers A f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1efd8fbc62c6a5a3eddcb01a53eb486cfc5a505f",
+  "reading": {
+    "en": {
+      "contribution": "The statement freezes the existence question with two universal run conditions for a single infinite group and subset.",
+      "credit": "Mohammad Hadi Hooshmand asked Problem 2.14(a) in arXiv:2604.08724v1. The cited pinned trureturing theorem gives its complete refutation.",
+      "motivation": "The question asks whether all legal choices can force both indefinite continuation and full coverage by the right translates.",
+      "statement": "Does there exist an infinite group $G$ and a subset $A\\subseteq G$ such that every run of the right subfactor algorithm for $A$ is infinite and maximal?\n\nWrite $D=A^{-1}A$. Choose $g_0\\in G$ arbitrarily. After $g_0,\\ldots,g_n$ have been chosen, stop if $\\bigcup_{i=0}^{n}Dg_i=G$. Otherwise choose $g_{n+1}$ outside this union. A finite run ending at the first covering index $N\\ge 0$ has $N+1$ choices. An infinite run has infinitely many distinct choices and every finite prefix leaves a point uncovered. It is maximal if $\\bigcup_{n\\ge 0}Dg_n=G$.",
+      "title": "Hooshmand’s Problem 2.14(a) on infinite maximal right subfactor algorithm runs"
+    },
+    "zh": {
+      "contribution": "固定原文的存在命题，两个全称运行条件约束同一个群和同一个子集。",
+      "credit": "Mohammad Hadi Hooshmand 在 arXiv:2604.08724v1 提出问题 2.14(a)。引文所固定的 trureturing 定理给出完整否证。",
+      "motivation": "研究对同一子集任取合法选择时，运行能否总是无限延续，且全部右平移覆盖整个群。",
+      "statement": "是否存在无限群 $G$ 及其子集 $A\\subseteq G$，使得关于 $A$ 的每次右子因子算法运行都无限且极大？\n\n记 $D=A^{-1}A$。任取首项 $g_0\\in G$。已选出 $g_0,\\ldots,g_n$ 后，若 $\\bigcup_{i=0}^{n}Dg_i=G$，则停止。否则在这个并集之外选取 $g_{n+1}$。在首次覆盖的指标 $N\\ge 0$ 处结束的有限运行共有 $N+1$ 项。无限运行包含无穷多个互异的选择，且每个有限前缀都留有未覆盖点。若 $\\bigcup_{n\\ge 0}Dg_n=G$，则该无限运行是极大的。",
+      "title": "Hooshmand 问题 2.14(a) 关于每次右子因子算法运行都无限且极大"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-003234-C959-Hooshmand214aInfiniteMaximalRSFARuns",
+  "review_scope": {
+    "boundary_cases": "At N = 0 there is a single choice. For empty A all translates are empty and an injective natural-indexed sequence gives a nonmaximal run.",
+    "correspondence": {
+      "conclusion": "The source asks for existence with universal infinitude and universal maximality of the runs.",
+      "correspondence": "FiniteRun encodes legal first coverage. InfiniteRun encodes an infinite legal history with finite-prefix gaps. Covers encodes maximality. The first conjunct excludes every finite stop and the second requires coverage for every infinite run.",
+      "definitions": "Choose g₀ freely, avoid earlier right translates of A⁻¹A, and stop at first coverage. Infinite runs are indexed by ℕ. Full union coverage defines maximality.",
+      "hypotheses": "An arbitrary infinite group G and subset A, including empty A.",
+      "reviewer": "site-review-53_cnJ_64lRh7trA9icN-ZqE1qTbZASBbg_gMUYtoyE",
+      "scope": "The exact question is 2.14(a). Example 2.11 and Theorem 2.12(f) address coexistence and existential maximality. The adjacent 2.14(b), 2.14(c) and Question 2.15 are distinct.",
+      "source_statement": "Hooshmand, arXiv:2604.08724v1, §2.2, pp. 11–13, Problem 2.14(a)."
+    },
+    "dependencies": "Section 2.2 defines the algorithm and maximality. The pinned result imports the equivalent Greedy, Covers and FiniteRSFA definitions from the 2.14(b) module. Its witness disjunction is proved for all G and A.",
+    "domains": "All infinite groups in a universe u, all subsets and all indexed legal choices.",
+    "nonvacuity": "A legal prefix either covers and stops or admits a next choice. If there is no finite stop, successive choices construct an infinite run, and the tail retains legality.",
+    "preparer": "site-publication-1efd8fbc62c6a5a3eddcb01a53eb486cfc5a505f",
+    "reviewer": "site-review-53_cnJ_64lRh7trA9icN-ZqE1qTbZASBbg_gMUYtoyE",
+    "source_sha256": "b201b02083ed9a8e10bb69f08caa2d2355f54f97621db705e7c90a745651427a",
+    "target_digest": "65f044fe9c35db58c72a94fda8ccab95388d6aa446ba550404ecfc0e510cceda"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "arXiv:2604.08724v1, §2.2, Problem 2.14(a), p. 13. RSFA and maximality are defined on pp. 11–12.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Hadi Hooshmand posed Problem 2.14(a). The trureturing theorem D5.S3.Arith.Additive.HooshmandProblem214a.result gives a finite run or a nonmaximal infinite run for every infinite group and every subset.",
+    "revision": "1efd8fbc62c6a5a3eddcb01a53eb486cfc5a505f",
+    "sha256": "b201b02083ed9a8e10bb69f08caa2d2355f54f97621db705e7c90a745651427a"
+  },
+  "source_digest": "b201b02083ed9a8e10bb69f08caa2d2355f54f97621db705e7c90a745651427a",
+  "sources": {
+    "README.md": {
+      "sha256": "b201b02083ed9a8e10bb69f08caa2d2355f54f97621db705e7c90a745651427a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Set.Basic\nimport Mathlib.Basic.Finite.Defs\n\nopen scoped Pointwise\n\n/-- Every choice after the first avoids the right translates of all earlier choices. -/\ndef Hooshmand214a.Greedy {G : Type*} [Group G] {ι : Type*} [LT ι] (A : Set G) (f : ι → G) : Prop :=\n  ∀ ⦃i j : ι⦄, i < j → f j ∉ (A⁻¹ * A) * {f i}\n\n/-- The right translates of the left difference set cover the group. -/\ndef Hooshmand214a.Covers {G : Type*} [Group G] {ι : Type*} (A : Set G) (f : ι → G) : Prop :=\n  ∀ x : G, ∃ i : ι, x ∈ (A⁻¹ * A) * {f i}\n\n/-- A finite run stops at its first covering index, with N + 1 choices. -/\ndef Hooshmand214a.FiniteRun {G : Type*} [Group G] (A : Set G) (N : ℕ) (f : Fin (N + 1) → G) : Prop :=\n  Hooshmand214a.Greedy A f ∧ Hooshmand214a.Covers A f ∧\n    ∀ n : Fin (N + 1), n.val < N → ∃ x : G, ∀ i ≤ n, x ∉ (A⁻¹ * A) * {f i}\n\n/-- An infinite run has infinitely many distinct choices and no covering finite prefix. -/\ndef Hooshmand214a.InfiniteRun {G : Type*} [Group G] (A : Set G) (f : ℕ → G) : Prop :=\n  Function.Injective f ∧ Hooshmand214a.Greedy A f ∧\n    ∀ n : ℕ, ∃ x : G, ∀ i ≤ n, x ∉ (A⁻¹ * A) * {f i}\n\nuniverse u\n\n/-- Hooshmand, arXiv:2604.08724v1, Problem 2.14(a). -/\ndef wishpool_target_prop : Prop :=\n  ∃ (G : Type u), Exists (fun [_group : Group G] =>\n    Infinite G ∧ ∃ A : Set G,\n      (∀ (N : ℕ) (f : Fin (N + 1) → G), ¬ Hooshmand214a.FiniteRun A N f) ∧\n      (∀ f : ℕ → G, Hooshmand214a.InfiniteRun A f → Hooshmand214a.Covers A f))\n",
+    "state": "preparing",
+    "target_digest": "65f044fe9c35db58c72a94fda8ccab95388d6aa446ba550404ecfc0e510cceda"
+  },
+  "target_id": "proposition"
+}
