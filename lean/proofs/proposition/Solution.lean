@@ -14,7 +14,7 @@ private theorem contradictUniversalRuns {G : Type u} [Group G] [Infinite G] (A :
   · exact notCovers (allMaximal f ⟨injective, greedy, gaps⟩)
 
 /-- A finite run or a nonmaximal infinite run refutes Problem 2.14(a). -/
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
+theorem wishpool_disproof : ¬ wishpool_target_prop := by
   rintro ⟨G, group, infinite, A, noFinite, allMaximal⟩
   let _ : Group G := group
   let _ : Infinite G := infinite
