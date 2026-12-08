@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-003234-C959-Hooshmand214aInfiniteMaximalRSFARuns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an infinite group $G$ and a subset $A\\subseteq G$ such that every run of the right subfactor algorithm for $A$ is infinite and maximal?\n\nWrite $D=A^{-1}A$. Choose $g_0\\in G$ arbitrarily. After $g_0,\\ldots,g_n$ have been chosen, stop if $\\bigcup_{i=0}^{n}Dg_i=G$. Otherwise choose $g_{n+1}$ outside this union. A finite run ending at the first covering index $N\\ge 0$ has $N+1$ choices. An infinite run has infinitely many distinct choices and every finite prefix leaves a point uncovered. It is maximal if $\\bigcup_{n\\ge 0}Dg_n=G$.",
+          "title": "Hooshmand’s Problem 2.14(a) on infinite maximal right subfactor algorithm runs",
+          "value": "The problem asks whether arbitrary legal choices can force both indefinite continuation and coverage of the group in the limit."
+        },
+        "zh": {
+          "statement": "是否存在无限群 $G$ 及其子集 $A\\subseteq G$，使得关于 $A$ 的每次右子因子算法运行都无限且极大？\n\n记 $D=A^{-1}A$。任取首项 $g_0\\in G$。已选出 $g_0,\\ldots,g_n$ 后，若 $\\bigcup_{i=0}^{n}Dg_i=G$，则停止。否则在这个并集之外选取 $g_{n+1}$。在首次覆盖的指标 $N\\ge 0$ 处结束的有限运行共有 $N+1$ 项。无限运行包含无穷多个互异的选择，且每个有限前缀都留有未覆盖点。若 $\\bigcup_{n\\ge 0}Dg_n=G$，则该无限运行是极大的。",
+          "title": "Hooshmand 问题 2.14(a) 关于每次右子因子算法运行都无限且极大",
+          "value": "该题考察任意合法选择能否同时保证算法一直继续，并使全部右平移之并覆盖整个群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "arXiv:2604.08724v1, §2.2, Problem 2.14(a), p. 13. RSFA and maximality are defined on pp. 11–12.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Hadi Hooshmand posed Problem 2.14(a). The trureturing theorem D5.S3.Arith.Additive.HooshmandProblem214a.result gives a finite run or a nonmaximal infinite run for every infinite group and every subset.",
+        "revision": "1efd8fbc62c6a5a3eddcb01a53eb486cfc5a505f",
+        "sha256": "b201b02083ed9a8e10bb69f08caa2d2355f54f97621db705e7c90a745651427a"
+      },
+      "state": "preparing",
+      "target_digest": "65f044fe9c35db58c72a94fda8ccab95388d6aa446ba550404ecfc0e510cceda"
+    }
+  }
 }
