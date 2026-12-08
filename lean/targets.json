@@ -24,6 +24,30 @@
           "value": "该题考察任意合法选择能否同时保证算法一直继续，并使全部右平移之并覆盖整个群。"
         }
       },
+      "review": {
+        "boundary_cases": "At N = 0 there is a single choice. For empty A all translates are empty and an injective natural-indexed sequence gives a nonmaximal run.",
+        "correspondence": {
+          "conclusion": "The source asks for existence with universal infinitude and universal maximality of the runs.",
+          "correspondence": "FiniteRun encodes legal first coverage. InfiniteRun encodes an infinite legal history with finite-prefix gaps. Covers encodes maximality. The first conjunct excludes every finite stop and the second requires coverage for every infinite run.",
+          "definitions": "Choose g₀ freely, avoid earlier right translates of A⁻¹A, and stop at first coverage. Infinite runs are indexed by ℕ. Full union coverage defines maximality.",
+          "hypotheses": "An arbitrary infinite group G and subset A, including empty A.",
+          "reviewer": "site-review-53_cnJ_64lRh7trA9icN-ZqE1qTbZASBbg_gMUYtoyE",
+          "scope": "The exact question is 2.14(a). Example 2.11 and Theorem 2.12(f) address coexistence and existential maximality. The adjacent 2.14(b), 2.14(c) and Question 2.15 are distinct.",
+          "source_statement": "Hooshmand, arXiv:2604.08724v1, §2.2, pp. 11–13, Problem 2.14(a)."
+        },
+        "dependencies": "Section 2.2 defines the algorithm and maximality. The pinned result imports the equivalent Greedy, Covers and FiniteRSFA definitions from the 2.14(b) module. Its witness disjunction is proved for all G and A.",
+        "domains": "All infinite groups in a universe u, all subsets and all indexed legal choices.",
+        "evidence": {
+          "audit_sha256": "b279a0b5b21529adb506aeeefaa5b96ebd9e3639dcb0482aa47c3d41b1de4501",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2b36ac717135492451eca08b996a283a02b08de49144f420a047bb9b6266ba9"
+        },
+        "nonvacuity": "A legal prefix either covers and stops or admits a next choice. If there is no finite stop, successive choices construct an infinite run, and the tail retains legality.",
+        "preparer": "site-publication-1efd8fbc62c6a5a3eddcb01a53eb486cfc5a505f",
+        "reviewer": "site-review-53_cnJ_64lRh7trA9icN-ZqE1qTbZASBbg_gMUYtoyE",
+        "source_sha256": "b201b02083ed9a8e10bb69f08caa2d2355f54f97621db705e7c90a745651427a",
+        "target_digest": "65f044fe9c35db58c72a94fda8ccab95388d6aa446ba550404ecfc0e510cceda"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "1efd8fbc62c6a5a3eddcb01a53eb486cfc5a505f",
         "sha256": "b201b02083ed9a8e10bb69f08caa2d2355f54f97621db705e7c90a745651427a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "65f044fe9c35db58c72a94fda8ccab95388d6aa446ba550404ecfc0e510cceda"
     }
   }
